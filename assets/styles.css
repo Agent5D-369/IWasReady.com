@@ -689,6 +689,7 @@ ul, ol { list-style: none; }
 .trailer-inner {
   max-width: 860px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .trailer-embed {
@@ -2772,9 +2773,9 @@ ul, ol { list-style: none; }
     align-items: flex-start;
   }
 
-  /* Smaller headline on desktop — keeps CTAs above fold */
+  /* Smaller headline on desktop — keeps CTAs above fold, max 2 lines */
   .hero-headline {
-    font-size: clamp(32px, 3.8vw, 52px);
+    font-size: clamp(28px, 3.2vw, 42px);
     margin-bottom: var(--space-md);
   }
 
@@ -2859,5 +2860,352 @@ ul, ol { list-style: none; }
   .hero-content {
     grid-template-columns: 56fr 44fr;
     gap: var(--space-xl);
+  }
+}
+
+/* ============================================================
+   RESULT PAGE — AUDIOBOOK CTA SECTION
+   Sits between shadow section and share section on result.html
+   ============================================================ */
+
+.result-audiobook-cta {
+  margin: var(--space-3xl) auto;
+  max-width: 680px;
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(56,80,200,0.06) 100%);
+  border: 1px solid rgba(201,168,76,0.22);
+  border-radius: var(--radius-xl);
+}
+
+.audiobook-cta-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 var(--space-sm);
+}
+
+.audiobook-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-md);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.audiobook-cta-body {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 var(--space-xl);
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.audiobook-cta-meta {
+  margin: var(--space-md) 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Native share button — only appears when navigator.share is available (mobile) */
+.share-btn--native {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: var(--space-black);
+  font-weight: 700;
+  border: none;
+}
+
+.share-btn--native:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+  .result-audiobook-cta {
+    padding: var(--space-xl) var(--space-lg);
+    margin: var(--space-2xl) 0;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ============================================================
+   VIDEO PLAYER — replaces audio player in trailer section
+   ============================================================ */
+
+.video-player-wrap {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.6),
+    0 0 40px var(--indigo-glow),
+    0 0 60px rgba(201, 168, 76, 0.08);
+  background: #000;
+  position: relative;
+}
+
+.video-player-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.5) 50%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trailer-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Native video controls inherit site feel via accent-color */
+.trailer-video::-webkit-media-controls-panel {
+  background: linear-gradient(to top, rgba(4,6,15,0.92), transparent);
+}
+
+@media (max-width: 768px) {
+  .video-player-wrap {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ============================================================
+   OFFER PRICING META
+   ============================================================ */
+
+.offer-meta {
+  margin-top: var(--space-lg);
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.offer-meta strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.offer-substack-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(184, 180, 200, 0.25);
+  padding-bottom: 1px;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.offer-substack-link:hover {
+  color: var(--gold);
+  border-bottom-color: rgba(201, 168, 76, 0.4);
+}
+
+/* ============================================================
+   ECOSYSTEM ROUTING SECTION
+   ============================================================ */
+
+.ecosystem-section {
+  background: transparent;
+}
+
+.ecosystem-inner {
+  text-align: center;
+}
+
+.ecosystem-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2xl);
+  margin-top: var(--space-md);
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ecosystem-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.ecosystem-card:hover {
+  border-color: rgba(201, 168, 76, 0.25);
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.06);
+}
+
+.ecosystem-icon {
+  display: block;
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: var(--space-md);
+  line-height: 1;
+}
+
+.ecosystem-card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+}
+
+.ecosystem-card-body {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+.ecosystem-card-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  padding-bottom: 1px;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.ecosystem-card-link:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold-bright);
+}
+
+@media (max-width: 768px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+/* ============================================================
+   PRINT EDITION URGENCY NOTE
+   ============================================================ */
+
+.tsubmit-print-note {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 6px 16px;
+  margin: var(--space-md) 0 var(--space-lg);
+  background: var(--gold-glow);
+}
+
+/* ============================================================
+   QUIZ SHARE NUDGE
+   ============================================================ */
+
+.quiz-share-nudge {
+  margin-top: var(--space-xl);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.65;
+}
+
+/* ============================================================
+   GIFTED FORM — click-to-reveal
+   ============================================================ */
+
+.gift-form-wrap--hidden {
+  display: none;
+}
+
+.gift-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration) var(--ease);
+}
+
+.gift-toggle:hover {
+  color: var(--gold);
+}
+
+.gift-text--expand {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+/* ============================================================
+   HERO BOOK COVER — desktop right column
+   ============================================================ */
+
+@media (min-width: 900px) {
+  .hero-book-cover {
+    width: auto;
+    max-width: 320px;
+    max-height: calc(100svh - var(--nav-height) - var(--space-3xl));
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow:
+      0 40px 100px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 0 80px rgba(201, 168, 76, 0.2);
+    transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+
+  .hero-book-cover:hover {
+    transform: perspective(1200px) rotateY(-2deg) rotateX(1deg) translateY(-6px);
+    box-shadow:
+      0 56px 120px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(255, 255, 255, 0.09),
+      0 0 120px rgba(201, 168, 76, 0.28);
+  }
+
+  /* Tighten the image frame for portrait cover */
+  .hero-image-frame:has(.hero-book-cover) {
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg) 0;
   }
 }
