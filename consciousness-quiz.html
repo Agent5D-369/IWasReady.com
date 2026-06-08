@@ -1083,6 +1083,109 @@ body {
   .email-capture-block { padding: 22px 18px; }
   .btn-audiobook { width: 100%; justify-content: center; }
 }
+
+/* ── Signal Depth ─────────────────────────────────────────────────────────── */
+.signal-depth {
+  margin: 36px 0 0;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  text-align: center;
+  animation: fadeUp 0.6s 0.2s both;
+}
+.signal-depth-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 14px;
+}
+.signal-depth-question {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: clamp(17px, 4vw, 21px);
+  font-weight: 500;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+.signal-depth-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.signal-depth-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: rgba(255,255,255,0.75);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.signal-depth-btn:hover {
+  background: rgba(201,168,76,0.08);
+  border-color: rgba(201,168,76,0.3);
+  color: #E4C46A;
+}
+.signal-depth-btn.selected {
+  background: rgba(201,168,76,0.1);
+  border-color: #C9A84C;
+  color: #E4C46A;
+}
+.signal-depth-btn .btn-icon {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+.signal-depth-btn .btn-sub {
+  display: block;
+  font-size: 11px;
+  opacity: 0.55;
+  font-weight: 400;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+.signal-path-reveal {
+  display: none;
+  text-align: left;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  animation: fadeUp 0.5s both;
+}
+.signal-path-reveal.visible { display: block; }
+.signal-path-copy {
+  font-size: 15px;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 20px;
+}
+.signal-path-copy em {
+  color: rgba(255,255,255,0.95);
+  font-style: italic;
+}
+.signal-path-cta {
+  display: block;
+  padding: 15px 28px;
+  border-radius: 40px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+  background: linear-gradient(135deg, #C9A84C, #E4C46A);
+  color: #04060F;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.signal-path-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 </style>
 </head>
 <body>
@@ -1206,6 +1309,38 @@ body {
 
       <!-- 4. UNDERSTANDING — body copy -->
       <div class="result-body" id="result-body"></div>
+
+      <!-- 5. SIGNAL DEPTH — personalized path layer -->
+      <div class="signal-depth" id="signal-depth">
+        <div class="signal-depth-eyebrow">One more signal to read</div>
+        <div class="signal-depth-question">What's the edge you're standing on right now?</div>
+        <div class="signal-depth-options" id="signal-depth-options">
+          <button class="signal-depth-btn" onclick="revealPath('recognition', this)">
+            <span class="btn-icon">◎</span>
+            Recognition
+            <span class="btn-sub">I can feel it but I can't name it yet</span>
+          </button>
+          <button class="signal-depth-btn" onclick="revealPath('purpose', this)">
+            <span class="btn-icon">◈</span>
+            Purpose
+            <span class="btn-sub">I know what I carry but not how to move with it</span>
+          </button>
+          <button class="signal-depth-btn" onclick="revealPath('systems', this)">
+            <span class="btn-icon">◇</span>
+            Systems
+            <span class="btn-sub">I'm building but the old frameworks don't fit</span>
+          </button>
+          <button class="signal-depth-btn" onclick="revealPath('integration', this)">
+            <span class="btn-icon">⬡</span>
+            AI &amp; Integration
+            <span class="btn-sub">I need to understand how AI fits my path</span>
+          </button>
+        </div>
+        <div class="signal-path-reveal" id="signal-path-reveal">
+          <p class="signal-path-copy" id="signal-path-copy"></p>
+          <a class="signal-path-cta" id="signal-path-cta" href="" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
 
       <div class="result-actions">
         <button class="btn-share" id="btn-share" onclick="shareResult()">
@@ -1995,7 +2130,142 @@ function retakeQuiz() {
   if (capturePrivacy) capturePrivacy.style.display = '';
   if (captureSuccess) { captureSuccess.style.display = 'none'; captureSuccess.style.color = ''; captureSuccess.textContent = ''; }
   if (captureBtn) { captureBtn.textContent = 'Send it'; captureBtn.disabled = false; }
+  // Reset signal depth
+  document.querySelectorAll('.signal-depth-btn').forEach(b => b.classList.remove('selected'));
+  const pathReveal = document.getElementById('signal-path-reveal');
+  if (pathReveal) pathReveal.classList.remove('visible');
   startQuiz();
+}
+
+// ── Signal Depth ──────────────────────────────────────────────────────────────
+const SIGNAL_PATHS = {
+  foundation: {
+    recognition: {
+      copy: "The restlessness is the first signal. Something underneath the life you've built is asking a question the life can't answer. That's not a problem — it's the beginning of an honest map. <em>Bridging Earth &amp; Kanaria</em> begins exactly here, at the moment the foundation cracks and something real wants to emerge.",
+      cta: 'Hear the Transmission →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    purpose: {
+      copy: "Purpose at this stage isn't found. It's excavated from under what you've been told you should want. The transmission in <em>Bridging Earth &amp; Kanaria</em> does that excavation with precision — starting from the crack in the foundation, not above it.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    systems: {
+      copy: "You're building inside a framework that wasn't designed for what you're actually carrying. Before the architecture can change, something in the builder has to shift first. That's the sequence. <em>Bridging Earth &amp; Kanaria</em> maps it step by step.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    integration: {
+      copy: "Before AI can serve you, you need to know your signal — what you transmit, what you amplify, what you're actually here to build. The audiobook locates that signal first. Everything else follows.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    }
+  },
+  'bridge-lower': {
+    recognition: {
+      copy: "You've outgrown the old explanations. That's not confusion — that's accurate perception. The problem isn't that you can't see. It's that you haven't found the language yet for what you're seeing. <em>Bridging Earth &amp; Kanaria</em> gives you that language.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    purpose: {
+      copy: "Purpose is pulling you forward but the internal architecture isn't reorganized yet. That's the bridge state exactly — between what was and what's coming. The audiobook maps what needs to shift before the movement becomes clean.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    systems: {
+      copy: "You're at the edge where the old systems stop working and the new ones aren't built yet. That's not a failure state — that's the most critical location in the whole shift. Someone has to hold that crossing point. The Substack tracks what's being built there, week by week.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    },
+    integration: {
+      copy: "AI is restructuring everything you thought you understood about contribution and work. At the bridge state, that's both disorienting and important. The Substack maps the ethics and architecture of that question for people inside the crossing — not watching from the shore.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    }
+  },
+  awakening: {
+    recognition: {
+      copy: "You can see everything. That's both the gift and the weight. 4D is the frequency where you become fluent in what's broken before you have the architecture to build what replaces it. <em>Bridging Earth &amp; Kanaria</em> is the blueprint for the builder in the awakened position.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    purpose: {
+      copy: "You've felt the frequency of purpose. What's incomplete is the structural container that can hold it under pressure — in relationships, in money, in public work. The audiobook maps the architecture of that container with precision.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    systems: {
+      copy: "You're designing at a level most builders haven't reached yet. The challenge is that available tools were built for the old consensus reality. The Substack tracks the leading edge of building new systems from inside the awakened frequency — weekly, with precision.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    },
+    integration: {
+      copy: "Conscious AI integration is one of the most important questions of this transition — and almost no one is addressing it at the structural level. The Substack covers it from inside the 4D builder's position: not hype, not fear. Architecture.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    }
+  },
+  'bridge-upper': {
+    recognition: {
+      copy: "At this position, recognition is nearly complete. What remains is closing the gap between what you perceive and what you can hold consistently under pressure. <em>Bridging Earth &amp; Kanaria</em> maps that last mile — not more awakening, but structure.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    purpose: {
+      copy: "Your purpose is largely clear. The work now is building containers — internally and externally — that can hold it without constant reconstruction every time the environment destabilizes. The audiobook addresses exactly this.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    systems: {
+      copy: "You're building New Earth architecture — not theoretically, but structurally. The Builder's Path is the dedicated space for people at this position who are actively constructing something real. The Substack is the ongoing signal feed.",
+      cta: "See the Builder's Path →",
+      url: 'https://stopthecollapse.com'
+    },
+    integration: {
+      copy: "Integrating AI at the upper bridge means something specific: amplifying signal, not substituting for it. The Substack transmissions address this distinction week by week, from inside the work rather than above it.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    }
+  },
+  field: {
+    recognition: {
+      copy: "At 5D, what you need isn't more recognition — it's architecture that can hold what you're already carrying without burning out from doing it alone. <em>Bridging Earth &amp; Kanaria</em> is the map of that architecture.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    purpose: {
+      copy: "Your purpose isn't unclear. The structures around you weren't built to receive it. <em>Bridging Earth &amp; Kanaria</em> is for people whose frequency is ahead of available containers. It maps how to build what doesn't exist yet.",
+      cta: 'Get the Audiobook →',
+      url: 'https://app.helloaudio.fm/feed/831d2db8-2d73-412e-a0a5-0fe58d744a10/signup'
+    },
+    systems: {
+      copy: "You're a stabilizing field building inside unstable systems. The question isn't whether to build — it's how to do it sustainably without becoming the system yourself. The Builder's Path is for exactly this position.",
+      cta: "See the Builder's Path →",
+      url: 'https://stopthecollapse.com'
+    },
+    integration: {
+      copy: "5D integration of AI isn't about tools. It's about ensuring technology serves the signal, not replaces it. The Substack addresses this at the structural level — for people who already know the difference and are building accordingly.",
+      cta: 'Get the Transmissions →',
+      url: 'https://rickbroider.substack.com'
+    }
+  }
+};
+
+function revealPath(edge, btn) {
+  const path = SIGNAL_PATHS[resultKey] && SIGNAL_PATHS[resultKey][edge];
+  if (!path) return;
+  document.querySelectorAll('.signal-depth-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('signal-path-copy').innerHTML = path.copy;
+  const ctaEl = document.getElementById('signal-path-cta');
+  ctaEl.textContent = path.cta;
+  ctaEl.href = path.url;
+  const reveal = document.getElementById('signal-path-reveal');
+  reveal.classList.add('visible');
+  reveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (typeof pushIwrEvent === 'function') {
+    pushIwrEvent('signal_depth_select', { frequency: resultKey, edge: edge });
+  }
 }
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
