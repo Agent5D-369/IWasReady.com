@@ -6,6 +6,7 @@ Allow: /index.html
 Allow: /consciousness-quiz.html
 Allow: /quiz.html
 Allow: /book-preview.html
+Allow: /free-book.html
 Allow: /chapter-4.html
 Allow: /chapter-10.html
 Allow: /chapter-24.html
@@ -14,8 +15,7 @@ Allow: /chapter-24.html
 Allow: /assets/
 Allow: /js/
 
-# Full book and backup files — do not index
-Disallow: /book-full.html
+# Backup files
 Disallow: /quizBU.html
 
 Sitemap: https://iwasready.com/sitemap.xml

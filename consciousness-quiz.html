@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -21,7 +22,6 @@
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1251310717204104&ev=PageView&noscript=1"/></noscript>
   <!-- End Meta Pixel -->
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Frequency Finder Quiz | 3D 4D 5D Consciousness | IWasReady.com</title>
 <meta name="description" content="The Frequency Finder Quiz: 10 questions that locate your consciousness frequency — 3D, 4D, or 5D. Free. No email required. A result that names exactly where you are in the shift.">
@@ -1187,6 +1187,8 @@ body {
 }
 .signal-path-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 </style>
+<link rel="stylesheet" href="assets/book-offer.css" />
+<script src="js/book-offer.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1342,6 +1344,9 @@ body {
         </div>
       </div>
 
+      <!-- Free book offer (js/book-offer.js) -->
+      <div id="book-offer-slot" style="width:100%"></div>
+
       <div class="result-actions">
         <button class="btn-share" id="btn-share" onclick="shareResult()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1354,19 +1359,6 @@ body {
 
       <!-- Audiobook CTA — injected per result after share buttons -->
       <div id="audiobook-cta-slot"></div>
-
-      <!-- Email Capture -->
-      <div class="email-capture-block" id="email-capture-block">
-        <p class="email-capture-eyebrow">Stay in the Field</p>
-        <p class="email-capture-title">Want transmissions matched to your frequency?</p>
-        <p class="email-capture-sub">Occasional dispatches. No noise. Unsubscribe anytime.</p>
-        <form class="email-capture-form" onsubmit="submitEmailCapture(event)">
-          <input class="email-capture-input" type="email" placeholder="your@email.com" id="capture-email" required />
-          <button class="email-capture-btn" type="submit">Send it</button>
-        </form>
-        <p class="email-capture-privacy">No spam. Your frequency, your inbox.</p>
-        <p class="email-capture-success" id="capture-success">You're in. Watch for something worth opening.</p>
-      </div>
 
       <div class="cross-quiz-cta">
         <p>Want to know your leadership signal type too?</p>
@@ -1936,6 +1928,9 @@ function showResult(score) {
 
   // Audiobook CTA renders after share buttons
   document.getElementById('audiobook-cta-slot').innerHTML = r.audiobookCta;
+  const bookSlot = document.getElementById('book-offer-slot');
+  bookSlot.innerHTML = bookOfferHtml('frequency_finder_book');
+  bookSlot.querySelector('form').dataset.result = resultKey || '';
 
   // Spectrum bar
   const pct = ((score - 10) / 30) * 100;
@@ -2028,86 +2023,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ── Email Capture ─────────────────────────────────────────────────────────────
-// Track first interaction with email field
-(function() {
-  document.addEventListener('DOMContentLoaded', function() {
-    var emailInput = document.getElementById('capture-email');
-    if (emailInput) {
-      var formStartFired = false;
-      emailInput.addEventListener('focus', function() {
-        if (!formStartFired && typeof trackEvent === 'function') {
-          formStartFired = true;
-          trackEvent('form_start', { form_name: 'frequency_finder_email', quiz_name: 'frequency_finder', page_type: 'quiz' });
-        }
-      });
-    }
-  });
-})();
-
-async function submitEmailCapture(e) {
-  e.preventDefault();
-  const email = document.getElementById('capture-email').value.trim();
-  if (!email) return;
-  const btn = e.target.querySelector('.email-capture-btn');
-  btn.textContent = '...';
-  btn.disabled = true;
-
-  if (typeof trackEvent === 'function') {
-    trackEvent('form_submit', {
-      form_name: 'frequency_finder_email',
-      result_type: resultKey || '',
-      quiz_name: 'frequency_finder',
-      page_type: 'quiz'
-    });
-  }
-
-  let kitOk = false;
-
-  // Kit form embed endpoint — uses form UID b50ff46c9e, CORS-safe for third-party embeds
-  try {
-    const res = await fetch('https://app.convertkit.com/forms/b50ff46c9e/subscriptions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      credentials: 'omit',
-      body: 'email_address=' + encodeURIComponent(email)
-    });
-    kitOk = res.ok;
-  } catch (_) { kitOk = false; }
-
-  const successEl = document.getElementById('capture-success');
-  if (kitOk) {
-    // [ANALYTICS] lead_submit (spec name) + generate_lead (legacy compat)
-    if (typeof pushIwrEvent === 'function') {
-      // lead_submit — spec-required event; fires only on confirmed server success
-      pushIwrEvent('lead_submit', {
-        form_name:   'frequency_finder_email',
-        offer:       'frequency_finder',
-        result_type: resultKey || '',
-        quiz_name:   'frequency_finder',
-        page_type:   'quiz'
-      });
-      // generate_lead — legacy name kept for existing GTM triggers
-      pushIwrEvent('generate_lead', {
-        form_name:   'frequency_finder_email',
-        result_type: resultKey || '',
-        quiz_name:   'frequency_finder',
-        page_type:   'quiz'
-      });
-    }
-    e.target.style.display = 'none';
-    document.querySelector('.email-capture-privacy').style.display = 'none';
-    successEl.textContent = 'You\u2019re in. Watch for something worth opening at ' + email + '.';
-    successEl.style.display = 'block';
-  } else {
-    successEl.textContent = 'Something didn\u2019t connect. Try again or email rbroider@gmail.com directly.';
-    successEl.style.color = 'rgba(255,160,100,0.9)';
-    successEl.style.display = 'block';
-    btn.textContent = 'Try again';
-    btn.disabled = false;
-  }
-}
-
 // ── Retake ────────────────────────────────────────────────────────────────────
 function retakeQuiz() {
   const glow = document.getElementById('result-glow');
@@ -2119,17 +2034,8 @@ function retakeQuiz() {
   });
   document.getElementById('spectrum-fill').style.width = '0%';
   document.getElementById('spectrum-marker').style.left = '0%';
-  // Reset email capture block to original state
-  const captureForm = document.querySelector('.email-capture-form');
-  const capturePrivacy = document.querySelector('.email-capture-privacy');
-  const captureSuccess = document.getElementById('capture-success');
-  const captureBtn = document.querySelector('.email-capture-btn');
   const audiobookSlot = document.getElementById('audiobook-cta-slot');
   if (audiobookSlot) audiobookSlot.innerHTML = '';
-  if (captureForm) { captureForm.style.display = ''; captureForm.reset(); }
-  if (capturePrivacy) capturePrivacy.style.display = '';
-  if (captureSuccess) { captureSuccess.style.display = 'none'; captureSuccess.style.color = ''; captureSuccess.textContent = ''; }
-  if (captureBtn) { captureBtn.textContent = 'Send it'; captureBtn.disabled = false; }
   // Reset signal depth
   document.querySelectorAll('.signal-depth-btn').forEach(b => b.classList.remove('selected'));
   const pathReveal = document.getElementById('signal-path-reveal');

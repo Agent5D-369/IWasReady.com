@@ -572,6 +572,9 @@ function renderResult(a, root) {
         </div>
       </div>
 
+      <!-- Free book offer (js/book-offer.js) -->
+      ${bookOfferHtml('signal_activation_book')}
+
       <!-- Next Steps -->
       <div class="result-next-steps animate-fade-up delay-3">
         <p class="next-steps-title">Where to go from here</p>

@@ -1,0 +1,18 @@
+/* Free book offer */
+.book-offer{display:flex;gap:28px;align-items:center;max-width:680px;margin:40px auto;padding:28px;background:#141a30;border:1px solid rgba(224,179,79,.35);border-radius:12px;text-align:left;position:relative;z-index:1}
+.book-offer-cover{width:168px;height:auto;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.book-offer-body{flex:1;min-width:0}
+.book-offer-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;color:#f3eee0;margin:0 0 10px;letter-spacing:0;text-transform:none}
+.book-offer-text{font-size:15px;line-height:1.6;color:#d0ccde;margin:0 0 16px}
+.book-offer-form{display:flex;gap:8px;flex-wrap:wrap}
+.book-offer-form[hidden],.book-offer-note[hidden]{display:none}
+.book-offer-form input[type=email]{flex:1 1 180px;min-width:0;padding:12px 14px;font:16px Inter,system-ui,sans-serif;color:#141a30;background:#f3eee0;border:1px solid #f3eee0;border-radius:6px}
+.book-offer-form button,.book-offer-open{padding:12px 20px;font:600 15px Inter,system-ui,sans-serif;color:#141a30;background:#e0b34f;border:0;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.book-offer-form button:hover,.book-offer-open:hover{background:#edc66b}
+.book-offer-form button:disabled{opacity:.6;cursor:default}
+.book-offer-form :focus-visible,.book-offer-open:focus-visible{outline:3px solid #86cbd2;outline-offset:2px}
+.book-offer-note{font-size:13px;line-height:1.5;color:#aaa8bd;margin:10px 0 0}
+.book-offer-status{font-size:15px;line-height:1.6;color:#f3eee0}
+.book-offer-status p{margin:10px 0}
+.book-offer-status a:not(.book-offer-open){color:#e0b34f}
+@media(max-width:560px){.book-offer{flex-direction:column;padding:24px 20px;text-align:center}.book-offer-form{justify-content:center}.book-offer-form button{flex:1 1 100%}}

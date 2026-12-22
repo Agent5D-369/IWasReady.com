@@ -73,7 +73,7 @@ The following pages are publicly indexed and freely readable:
 
 No email required. Offered after quiz completion as a next step into the ecosystem.
 
-The complete book (book-full.html) is noindex and shared directly with paid Substack supporters only — do not link to it publicly.
+The complete book is free with an email signup at https://iwasready.com/free-book.html. Please link to that page.
 
 ## Key Concepts (for semantic understanding)
 
@@ -137,7 +137,7 @@ iwasready.com/book-preview.html   → Free preview: Preface, Introduction & Chap
 iwasready.com/chapter-4.html      → Chapter 4: Crossing the Threshold of Contact
 iwasready.com/chapter-10.html     → Chapter 10: Constructing the Architecture of Harmony
 iwasready.com/chapter-24.html     → Chapter 24: Sealing Soul Contracts
-iwasready.com/book-full.html      → Complete audiobook text — noindex, direct-share only (paid Substack supporters)
+iwasready.com/free-book.html      → Free complete book, email signup
 iwasready.com/privacy-policy.html → Privacy policy (GTM/GA4/Meta/TikTok/Kit documented)
 iwasready.com/terms.html          → Terms of service
 iwasready.com/assets/             → CSS, JS, images
