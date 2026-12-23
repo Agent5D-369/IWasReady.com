@@ -16,3 +16,24 @@
 .book-offer-status p{margin:10px 0}
 .book-offer-status a:not(.book-offer-open){color:#e0b34f}
 @media(max-width:560px){.book-offer{flex-direction:column;padding:24px 20px;text-align:center}.book-offer-form{justify-content:center}.book-offer-form button{flex:1 1 100%}}
+/* Homepage scene */
+.hero.hero--scene{background:linear-gradient(#141a30 82%,var(--bg,#04060f));overflow:hidden;position:relative}
+.hero-scene img{position:absolute;display:block;pointer-events:none}
+@media(min-width:900px){
+.hero.hero--scene{min-height:100vh}
+.hero--scene .hero-content{display:block;position:relative;z-index:2}
+.hero--scene .hero-text-col{max-width:500px}
+.hero-scene img{width:1500px;max-width:none;height:auto;left:calc(50% - 300px);top:50%;transform:translateY(-46%)}
+.hero--scene .hero-actions,.hero--scene .hero-cta-group{align-items:flex-start!important;justify-content:flex-start!important;margin-left:0!important;width:auto!important;text-align:left}
+.hero--scene .hero-cta-group .btn{min-width:290px;justify-content:center;text-align:center;margin-left:0!important}
+}
+@media(min-width:900px) and (max-width:1180px){.nav .nav-link{white-space:nowrap}.nav .nav-cta{white-space:nowrap}.nav .nav-actions .nav-link[href="#about"],.nav .nav-actions .nav-link[href="#trailer"]{display:none}.hero--scene .hero-text-col{max-width:430px}.hero-scene img{width:1180px;left:calc(50% - 210px)}}
+@media(max-width:899px){
+.hero.hero--scene{display:block;min-height:0;padding-top:84px;padding-bottom:40px}
+.hero-scene img{position:static;width:min(78%,360px);height:auto;margin:0 auto 18px}
+.hero--scene .hero-content{display:block;padding-top:0}
+.hero--scene .scroll-hint,.hero--scene .hero-badge,.hero--scene .hero-identity-tags{display:none!important}
+.hero--scene .hero-headline{font-size:clamp(27px,7.6vw,40px);margin-bottom:12px;text-align:center}
+.hero--scene .hero-subhead{font-size:18px;line-height:1.45;margin-bottom:18px;text-align:center}
+}
+@media(max-width:768px){.nav .nav-actions .nav-link--quiz-primary{display:none!important}.nav .nav-logo-title{white-space:nowrap;font-size:clamp(10.5px,3vw,13px);letter-spacing:.04em}.nav .nav-inner{padding-left:16px;padding-right:16px;gap:10px}.nav .nav-cta{white-space:nowrap;padding:9px 11px;font-size:11px;letter-spacing:.03em}}
