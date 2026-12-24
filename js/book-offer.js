@@ -9,7 +9,7 @@
 
   window.bookOfferHtml = function (formName) {
     return '<section class="book-offer" aria-label="Free complete book">' +
-      '<img class="book-offer-cover" src="assets/images/bek-cover-front.webp" width="1200" height="1800" alt="Bridging Earth and Kanaria book cover" loading="lazy">' +
+      '<img class="book-offer-cover" src="assets/images/bek-cover-front.webp?v=4" width="1200" height="1800" alt="Bridging Earth and Kanaria book cover" loading="lazy">' +
       '<div class="book-offer-body">' +
       '<h2 class="book-offer-title">Read the complete book, free</h2>' +
       '<p class="book-offer-text">All 33 chapters of Bridging Earth &amp; Kanaria. Leave your email and it opens right here.</p>' +

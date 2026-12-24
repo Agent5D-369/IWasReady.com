@@ -71,7 +71,7 @@
       out.push(d); probe.textContent = ''; firstItem = -1;
       if (carry) { probe.appendChild(carry); firstItem = +carry.dataset.i; }
     }
-    out.push(el('cover', '<img src="assets/images/bek-cover-front.webp" alt="Bridging Earth and Kanaria, by Rick Broider">'));
+    out.push(el('cover', '<img src="assets/images/bek-cover-front.webp?v=4" alt="Bridging Earth and Kanaria, by Rick Broider">'));
     out[0].setAttribute('data-density', 'hard');
     if (dims.spread) out.push(el('endpaper'));
     out.push(el('', '<div class="plate pg-title"><b>Bridging Earth<br>&amp; Kanaria</b><i>A New Earth Field Guide to Galactic Ethics, AI, and the Architecture of Harmony</i><span>Rick Broider</span></div>'));
@@ -111,7 +111,7 @@
     flush(); document.body.removeChild(probe);
     if (CFG.closing) out.push(el('', '<div class="plate divider">' + CFG.closing + '</div>', ITEMS.length));
     if (dims.spread && out.length % 2 === 0) out.push(el('endpaper', '', ITEMS.length));
-    var back = el('cover', '<img src="assets/images/bek-cover-back.webp" alt="Back cover. You felt it before anyone would say it. Read it as a transmission. Read it as a blueprint. It holds both.">', ITEMS.length);
+    var back = el('cover', '<img src="assets/images/bek-cover-back.webp?v=4" alt="Back cover. You felt it before anyone would say it. Read it as a transmission. Read it as a blueprint. It holds both.">', ITEMS.length);
     back.setAttribute('data-density', 'hard'); out.push(back);
     return out;
   }
