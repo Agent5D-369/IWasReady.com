@@ -62,3 +62,5 @@ button:disabled{opacity:.3;cursor:default}
 .divider i{font-size:1.15em;line-height:1.4}.divider small{font-size:.85em;color:#6f6148}.divider hr{width:34px;border:0;border-top:1px solid #b79f74;margin:.4em 0}
 .divider p{line-height:1.6;max-width:26em}.divider a{background:#141a30;color:#f3eee0;font:600 16px Inter,system-ui,sans-serif;padding:13px 22px;border-radius:6px;text-decoration:none;margin-top:.6em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Wide screens: keep the hint beside the cover, clear of the author name */
+@media(min-width:640px) and (orientation:landscape){#hint{left:20px;transform:none;white-space:normal;max-width:190px;text-align:center}}
