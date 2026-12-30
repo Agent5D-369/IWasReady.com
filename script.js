@@ -718,7 +718,7 @@ function updatePageMeta(archetype) {
 
   // Update address bar so the URL reflects the archetype result
   if (window.history && window.history.replaceState) {
-    window.history.replaceState(null, '', canonicalUrl);
+    window.history.replaceState(null, '', 'result.html?type=' + encodeURIComponent(archetype.slug));
   }
 }
 
