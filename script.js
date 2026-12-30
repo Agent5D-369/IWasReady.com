@@ -1057,24 +1057,7 @@ async function submitSignalOptin(e) {
     attribution = getFormAttribution({ result_type: resultType, quiz_name: 'signal_activation' });
   }
 
-  const kitFields = {
-    result_type:     resultType,
-    quiz_name:       'signal_activation',
-    page_url:        window.location.href,
-    opt_in_source:   'result_page',
-    subscribed_at:   new Date().toISOString(),
-    orig_source:     attribution.orig_utm_source   || '',
-    orig_medium:     attribution.orig_utm_medium   || '',
-    orig_campaign:   attribution.orig_utm_campaign || '',
-    orig_content:    attribution.orig_utm_content  || '',
-    last_source:     attribution.last_utm_source   || '',
-    last_medium:     attribution.last_utm_medium   || '',
-    last_campaign:   attribution.last_utm_campaign || '',
-    last_content:    attribution.last_utm_content  || '',
-    landing_variant: attribution.landing_variant   || '',
-    fbclid:          attribution.fbclid            || '',
-    ttclid:          attribution.ttclid            || ''
-  };
+  const kitFields = { opt_in_source: "result_page" };
 
   try {
     const res = await fetch(
