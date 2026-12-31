@@ -40,6 +40,7 @@
     var btn = f.querySelector('button'), box = f.parentNode.querySelector('.book-offer-status');
     var note = f.parentNode.querySelector('.book-offer-note'), name = f.dataset.bookOffer;
     var buttonLabel = btn.textContent;
+    if (btn.disabled || f.hidden) return;
     btn.disabled = true; btn.textContent = 'Subscribing\u2026'; box.textContent = '';
     var ok = false;
     try {
@@ -48,12 +49,13 @@
       d.append('form_name', 'free_book_subscription');
       d.append('marketing_opt_in', 'yes');
       var res = await fetch(ENDPOINT, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-      var body = await res.json().catch(function () { return {}; });
-      ok = res.ok && body.ok !== false && !body.error;
+      var body = await res.json();
+      ok = res.ok && body && body.ok !== false && !body.error && !(body.errors && body.errors.length);
     } catch (_) { ok = false; }
     if (ok) {
       var p = { form_name: name, offer: 'free_complete_book' };
       push('lead_submit', p); push('generate_lead', p);
+      if (typeof countKanariaBookEvent === 'function') countKanariaBookEvent('book_signup');
       f.hidden = true; if (note) note.hidden = true;
       box.innerHTML = '<p>Thanks for subscribing.</p><a class="book-offer-open" href="' + READER + '">Start reading</a>' +
         '<p class="book-offer-note">Bookmark the page once it opens. It remembers your place on this device.</p>';
