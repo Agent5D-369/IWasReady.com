@@ -240,6 +240,15 @@
   var fonts = document.fonts && document.fonts.load ? Promise.all(['400 17px Lora', '600 17px Lora', 'italic 400 17px Lora'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
   Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
     build(); loader.hidden = true;
+    if (typeof countKanariaBookEvent === 'function') {
+      var countVisibleOpen = function () {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', countVisibleOpen);
+        countKanariaBookEvent('book_open');
+      };
+      document.addEventListener('visibilitychange', countVisibleOpen);
+      countVisibleOpen();
+    }
     if (cur > 0) {
       if (chapterStart < 0) toast('Picked up where you left off');
       hint();
