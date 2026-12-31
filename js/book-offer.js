@@ -5,6 +5,7 @@
   'use strict';
   var ENDPOINT = 'https://formspree.io/f/xwvwqgoo';
   var READER = 'bek-complete-edition-k33.html';
+  if (typeof kanariaBookLink === 'function') READER = kanariaBookLink(READER);
   function push(name, data) { if (typeof pushIwrEvent === 'function') pushIwrEvent(name, data); }
 
   window.bookOfferHtml = function (formName) {

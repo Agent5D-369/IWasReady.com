@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#04060f" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <link rel="stylesheet" href="assets/book-offer.css?v=book-first-1" />
+  <link rel="stylesheet" href="assets/book-offer.css?v=book-first-2" />
 </head>
 <body data-page="free-book">
   <div class="cosmic-bg" aria-hidden="true"></div>
@@ -44,29 +44,29 @@
         <p class="free-book-label">Bridging Earth &amp; Kanaria</p>
         <h1 id="book-title">What would we build if we started with trust?</h1>
         <p class="free-book-description">After its own collapse, Kanaria had to learn how to live together again. Explore what that world can teach us about relationships, power, and technology here on Earth.</p>
-        <a class="book-offer-open" href="bek-complete-edition-k33.html">Read the Free Book</a>
+        <a class="book-offer-open" data-book-link href="bek-complete-edition-k33.html">Read the Free Book</a>
         <p class="book-offer-note">All 33 chapters. No email required.</p>
       </div>
       <img class="free-book-cover" src="assets/images/bek-cover-front.webp?v=4" width="1200" height="1800" alt="Bridging Earth and Kanaria book cover" fetchpriority="high" />
     </section>
 
-    <section class="reading-paths" aria-labelledby="reading-paths-title">
+    <section class="reading-paths" id="reading-paths" aria-labelledby="reading-paths-title">
       <h2 id="reading-paths-title">Start with what brought you here</h2>
       <div class="reading-path-grid">
         <article id="contact">
           <h3>What would contact ask of us?</h3>
           <p>Explore how Kanaria approaches an encounter with the unknown.</p>
-          <a href="bek-complete-edition-k33.html#chapter-4">Read Chapter 4 on contact</a>
+          <a data-book-link="contact" href="bek-complete-edition-k33.html#chapter-4">Read Chapter 4 on contact</a>
         </article>
         <article id="relationships">
           <h3>What makes an agreement worth trusting?</h3>
           <p>Explore how a community shares power, makes decisions, and responds to tension.</p>
-          <a href="bek-complete-edition-k33.html#chapter-22">Read Chapter 22 on governance</a>
+          <a data-book-link="power" href="bek-complete-edition-k33.html#chapter-22">Read Chapter 22 on governance</a>
         </article>
         <article id="rebuilding">
           <h3>What could we build together?</h3>
           <p>Step into a vision of communities designed around cooperation and care.</p>
-          <a href="bek-complete-edition-k33.html#chapter-10">Read Chapter 10 on the architecture of harmony</a>
+          <a data-book-link="rebuild" href="bek-complete-edition-k33.html#chapter-10">Read Chapter 10 on the architecture of harmony</a>
         </article>
       </div>
     </section>
@@ -98,8 +98,8 @@
     </div>
   <nav aria-label="Legal and privacy" style="text-align:center;padding:1rem;line-height:1.8"><a href="privacy-policy.html">Privacy &amp; cookies</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="mailto:rbroider@gmail.com?subject=Privacy%20request">Data request</a></nav></footer>
 
-  <script src="js/book-counts.js?v=1"></script>
-  <script src="js/book-offer.js?v=reading-notes-2"></script>
+  <script src="js/book-counts.js?v=2"></script>
+  <script src="js/book-offer.js?v=reading-notes-3"></script>
   <script>
     document.getElementById('book-form').innerHTML = bookFormHtml('free_book_page');
     document.getElementById('footer-year').textContent = new Date().getFullYear();
