@@ -232,9 +232,17 @@
 
   var saved = parseInt(store.get(POS), 10); anchor = isNaN(saved) ? -1 : saved;
   if (anchor >= ITEMS.length) anchor = -1;
+  var chapter = /^#chapter-(\d+)$/.exec(window.location.hash);
+  var chapterStart = chapter ? ITEMS.findIndex(function (item) {
+    return item.type === 'ch' && item.label === 'Chapter ' + chapter[1];
+  }) : -1;
+  if (chapterStart >= 0) anchor = chapterStart;
   var fonts = document.fonts && document.fonts.load ? Promise.all(['400 17px Lora', '600 17px Lora', 'italic 400 17px Lora'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
   Promise.race([fonts, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () {
     build(); loader.hidden = true;
-    if (cur > 0) { toast('Picked up where you left off'); hint(); } else setTimeout(hint, 5000);
+    if (cur > 0) {
+      if (chapterStart < 0) toast('Picked up where you left off');
+      hint();
+    } else setTimeout(hint, 5000);
   });
 })();

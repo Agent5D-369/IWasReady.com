@@ -16,11 +16,13 @@
       window.bookFormHtml(formName) + '</div></section>';
   };
   window.bookFormHtml = function (formName) {
+    var isReadingNotes = formName === 'free_book_page';
     return '<form class="book-offer-form" data-book-offer="' + formName + '">' +
       '<input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address">' +
       '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
-      '<button type="submit">Subscribe and open the book</button></form>' +
-      '<p class="book-offer-note">By subscribing, you request occasional writing from Rick. Unsubscribe anytime. <a href="privacy-policy.html">Privacy Policy</a>. <a href="bek-complete-edition-k33.html">Read without subscribing</a>.</p>' +
+      '<button type="submit">' + (isReadingNotes ? 'Subscribe to reading notes' : 'Subscribe and open the book') + '</button></form>' +
+      '<p class="book-offer-note">By subscribing, you request occasional writing from Rick. Unsubscribe anytime. <a href="privacy-policy.html">Privacy Policy</a>.' +
+      (isReadingNotes ? '' : ' <a href="' + READER + '">Read without subscribing</a>.') + '</p>' +
       '<div class="book-offer-status" role="status" aria-live="polite"></div>';
   };
 
@@ -37,7 +39,8 @@
     e.preventDefault();
     var btn = f.querySelector('button'), box = f.parentNode.querySelector('.book-offer-status');
     var note = f.parentNode.querySelector('.book-offer-note'), name = f.dataset.bookOffer;
-    btn.disabled = true; btn.textContent = 'Opening\u2026'; box.textContent = '';
+    var buttonLabel = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Subscribing\u2026'; box.textContent = '';
     var ok = false;
     try {
       var d = new FormData(f);
@@ -52,12 +55,12 @@
       var p = { form_name: name, offer: 'free_complete_book' };
       push('lead_submit', p); push('generate_lead', p);
       f.hidden = true; if (note) note.hidden = true;
-      box.innerHTML = '<p>Your copy is ready.</p><a class="book-offer-open" href="' + READER + '">Start reading</a>' +
+      box.innerHTML = '<p>Thanks for subscribing.</p><a class="book-offer-open" href="' + READER + '">Start reading</a>' +
         '<p class="book-offer-note">Bookmark the page once it opens. It remembers your place on this device.</p>';
       box.querySelector('a').focus();
     } else {
-      btn.disabled = false; btn.textContent = 'Subscribe and open the book';
-      box.innerHTML = '<p>We could not confirm your subscription. Read without subscribing or write to <a href="mailto:rbroider@gmail.com?subject=Free%20book">rbroider@gmail.com</a> and I will send it.</p>';
+      btn.disabled = false; btn.textContent = buttonLabel;
+      box.innerHTML = '<p>We could not confirm your subscription. <a href="' + READER + '">Read without subscribing</a> or write to <a href="mailto:rbroider@gmail.com?subject=Free%20book">rbroider@gmail.com</a> and I will send it.</p>';
     }
   });
 })();
